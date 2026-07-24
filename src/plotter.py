@@ -25,6 +25,7 @@ class GraphEDA(object):
         dataset more applicable by removing unnecessery columns, such
         like columns with 0 variaition.
 
+        :param dataset: dataset which analysis will apply.
         :param params: parameters to modify plotter and dataset.
         :return:
         """
