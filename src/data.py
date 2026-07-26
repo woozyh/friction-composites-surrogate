@@ -2,7 +2,10 @@
 
 
 import numpy as array
-from typing import Callable
+from typing                import Callable
+from nympy.typing          import NDArray
+from pandas.core.generic   import NDFrame
+from sklearn.preprocessing import KBinsDiscretizer
 from os     import (
     path,
     listdir,
@@ -16,7 +19,6 @@ from pandas import (
     read_pickle,
     read_parquet,
 )
-from pandas.core.generic import NDFrameT
 
 
 class DataLoader(object):
@@ -66,6 +68,7 @@ class DataLoader(object):
 
         return dirs
 
+
 class MakeFrame(object):
 
     """
@@ -98,10 +101,8 @@ class MakeFrame(object):
         except Exception as er:
             print(er)
             exit()
-        
-        pass
 
-    def cnctDataset(self, datasets: dict[str, str]) -> NDFrameT:
+    def cnctDataset(self, datasets: dict[str, str]) -> NDFrame:
         """
         Building dataset from set of datasets.
 
@@ -109,7 +110,7 @@ class MakeFrame(object):
         :return: data frame from all datasets.
         """
 
-        dataFrame: NDFrameT = DataFrame()
+        dataFrame: NDFrame = DataFrame()
         
         for dataset in datasets:
             df = self.dTypes[self.dType](datasets[dataset])
@@ -118,3 +119,96 @@ class MakeFrame(object):
             dataFrame = concat([df, dataFrame])
 
         return dataFrame
+
+
+class Discretize(object):
+
+    """
+    Discretizing dataset with some extra touching.
+    """
+
+    def __init__(self, dataset: NDFrame, params: dict[str, int | str | list | float]=None) -> None:
+        """
+        Initializing Discretize class, cheking the dataset is valid or not
+        then prepare to transform.
+
+        :param dataset: pandas dataframe object as dataset.
+        :return:
+        """
+
+        try:
+            if isinstance(dataset, NDFrame):
+                self.dataset = dataset.drop(columns=params.get("dropColumns")).loc[dataset["name"] == params.get("dName")].drop(columns="name").dropna(axis=1)
+                self.columns = self.dataset.columns
+                self.ncols = len(self.columns)
+
+            self.desc = KBinsDiscretizer(n_bins=params.get("nBins"))
+
+            else:
+                raise Exception("Error: The dataset which passed is not a pandas dataframe.")
+
+        except Exception as er:
+            print(er)
+            exit()
+
+    def transform(self, cols: list[str]) -> NDArray:
+        """
+        Transforming dataset into discrtized one.
+
+        :param cols: columns which descritization must applied.
+        :return: NDArray object containing the result.
+        """
+
+        try:
+           desc  = self.desc.fit(self.dataset[cols])
+
+        except Exception as er:
+            print(er)
+
+        return desc.transform(self.dataset[cols]).toarray()
+
+
+class Preprocess(object):
+
+    """
+    Preprocessing dataset for further applications.
+    """
+
+    def __init__(self, dataset: NDFrame, params: dict[str, int | str | list | float]=None) -> None:
+        """
+        Initializing Preprocess class, cheking the dataset is valid or not
+        then prepare to transform.
+
+        :param dataset: pandas dataframe object as dataset.
+        :return:
+        """
+
+        try:
+            if isinstance(dataset, NDFrame):
+                self.dataset = dataset.drop(columns=params.get("dropColumns")).loc[dataset["name"] == params.get("dName")].drop(columns="name").dropna(axis=1)
+                self.columns = self.dataset.columns
+                self.ncols = len(self.columns)
+
+            else:
+                raise Exception("Error: The dataset which passed is not a pandas dataframe.")
+
+        except Exception as er:
+            print(er)
+            exit()
+
+    def transform(self, func: Callable, cols: list[str], params: dict[str, any]) -> NDArray:
+        """
+        Applying the preprocessing with func.
+
+        :param func: callable object which maps dataset into NDArray.
+        :param params: parameters of func.
+        :return: NDArray object containing the result.
+        """
+
+        try:
+            result = func(**params).fit_transform(self.dataset[cols])
+        except Exception as er:
+            print(er)
+
+        return result
+    
