@@ -12,39 +12,53 @@ YAML_CONF: dict[str, dict] = {
         "uri": "http://127.0.0.1:1234",
         "fallback": "sqlite:///mlflow.db",
     },
-    "MODELS": {
-        "SHARED_PARAMS": {
-            "random_state": [42, 5],
-            "n_jobs": -1,
+    "DATASET": {
+        "0136": {
+            "inputs": ['Tool Shape', 'Rotational Speed', 'Plunging Speed', 'Composite Volume Fraction (%)'],
+            "outputs": ['Si Particle Size (um)', 'Hardness (HV)', 'wear rate','Ultimate Compression Strength (MPa)','Elongation (%)','Temperature (°C)','Strain'],
+
         },
+        "0172": {
+            "inputs": ['Tool Shape', 'Rotational Speed', 'Plunging Speed', 'Composite Volume Fraction (%)'],
+            "outputs": ['Si Particle Size (um)', 'Hardness (HV)', 'wear rate', 'Ultimate Compression Strength (MPa)', 'Elongation (%)'],
+        },
+        "3772": {
+            "inputs": ['Tool Shape', 'Rotational Speed', 'Plunging Speed', 'Composite Volume Fraction (%)'],
+            "outputs": ['Si Particle Size (um)', 'Hardness (HV)', 'wear rate', 'Ultimate Compression Strength (MPa)', 'Elongation (%)'],
+        },
+    },
+    "SHARED_PARAMS": {
+        "random_state": [42, 5],
+        "n_jobs": -1,
+    },
+    "MODELS": {
         "LinearRegression": {
             "default-params": {
                 "fit_intercept": True,
-                "normalize": False,
-            },
+                "n_jobs": -1
+            }
         },
         "Ridge": {
             "default-params": {
                 "alpha": 1.0,
                 "fit_intercept": True,
-                "normalize": False,
                 "solver": "auto",
                 "max_iter": None,
-                "tol": 0.001
-            },
+                "tol": 0.001,
+                "random_state": 42
+            }
         },
         "ElasticNet": {
             "default-params": {
                 "alpha": 0.5,
                 "l1_ratio": 0.5,
                 "fit_intercept": True,
-                "normalize": False,
                 "max_iter": 1000,
                 "tol": 0.0001,
                 "warm_start": False,
                 "positive": False,
                 "selection": "cyclic"
-            },
+            }
         },
         "SVR": {
             "default-params": {
@@ -58,18 +72,17 @@ YAML_CONF: dict[str, dict] = {
                 "shrinking": True,
                 "cache_size": 200,
                 "verbose": False,
-                "max_iter": -1,
-            },
+                "max_iter": -1
+            }
         },
         "GaussianProcessRegressor": {
             "default-params": {
-                "kernel": "1.0 * RBF(length_scale=1.0) + WhiteKernel(noise_level=0.1)",
                 "alpha": 1e-06,
                 "optimizer": "fmin_l_bfgs_b",
                 "n_restarts_optimizer": 5,
                 "normalize_y": True,
-                "copy_X_train": True,
-            },
+                "copy_X_train": True
+            }
         },
         "RandomForestRegressor": {
             "default-params": {
@@ -85,8 +98,8 @@ YAML_CONF: dict[str, dict] = {
                 "bootstrap": True,
                 "oob_score": False,
                 "verbose": 0,
-                "warm_start": False,
-            },
+                "warm_start": False
+            }
         },
         "ExtraTreesRegressor": {
             "default-params": {
@@ -102,8 +115,8 @@ YAML_CONF: dict[str, dict] = {
                 "bootstrap": False,
                 "oob_score": False,
                 "verbose": 0,
-                "warm_start": False,
-            },
+                "warm_start": False
+            }
         },
         "GradientBoostingRegressor": {
             "default-params": {
@@ -124,9 +137,10 @@ YAML_CONF: dict[str, dict] = {
                 "max_leaf_nodes": None,
                 "warm_start": False,
                 "validation_fraction": 0.1,
-                "n_iter_no_change": 10,
+                "n_iter_no_change": None,
                 "tol": 0.0001,
-            },
+                "random_state": 42
+            }
         },
         "XGBRegressor": {
             "default-params": {
@@ -145,10 +159,12 @@ YAML_CONF: dict[str, dict] = {
                 "objective": "reg:squarederror",
                 "booster": "gbtree",
                 "tree_method": "auto",
+                "n_jobs": -1,
+                "random_state": 42,
                 "verbosity": 0,
-                "early_stopping_rounds": 10,
-                "importance_type": "gain",
-            },
+                "early_stopping_rounds": None,
+                "importance_type": "gain"
+            }
         },
         "MLPRegressor": {
             "default-params": {
@@ -162,6 +178,7 @@ YAML_CONF: dict[str, dict] = {
                 "power_t": 0.5,
                 "max_iter": 1500,
                 "shuffle": True,
+                "random_state": 42,
                 "tol": 0.0001,
                 "verbose": False,
                 "warm_start": False,
@@ -172,7 +189,7 @@ YAML_CONF: dict[str, dict] = {
                 "beta_1": 0.9,
                 "beta_2": 0.999,
                 "epsilon": 1e-08,
-                "n_iter_no_change": 15,
+                "n_iter_no_change": 15
             },
         },
     },
