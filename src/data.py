@@ -3,7 +3,7 @@
 
 import numpy as array
 from typing                import Callable
-from nympy.typing          import NDArray
+from numpy.typing          import NDArray
 from pandas.core.generic   import NDFrame
 from sklearn.preprocessing import KBinsDiscretizer
 from os     import (
@@ -27,7 +27,7 @@ class DataLoader(object):
     Loading Datasets from any hard location(not network, buffers, ...).
     """
 
-    def __init__(self, basePath) -> None:
+    def __init__(self, basePath: str) -> None:
         """
         DataLoader Initializer, Handling datasets path and find them.
 
@@ -142,10 +142,11 @@ class Discretize(object):
                 self.columns = self.dataset.columns
                 self.ncols = len(self.columns)
 
-            self.desc = KBinsDiscretizer(n_bins=params.get("nBins"))
 
             else:
                 raise Exception("Error: The dataset which passed is not a pandas dataframe.")
+            
+            self.desc = KBinsDiscretizer(n_bins=params.get("n_bins"), random_state=params.get("random_state"))
 
         except Exception as er:
             print(er)
