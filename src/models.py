@@ -5,6 +5,7 @@ from pickle                   import dump
 from typing                   import Callable
 from xgboost                  import XGBRegressor
 from sklearn.svm              import SVR
+from sklearn.multioutput      import MultiOutputRegressor
 from sklearn.neural_network   import MLPRegressor
 from sklearn.gaussian_process import GaussianProcessRegressor
 from sklearn.ensemble         import (
@@ -38,17 +39,17 @@ class Models(object):
         "GradientBoostingRegressor": GradientBoostingRegressor,
     }
     
-    def __init__(self, mNames: str) -> None:
+    def __init__(self, mNames: list[str]) -> None:
         """
         Initializing Models class.
 
         :param mNames: model names.
         :return:
         """
-        
+
         try:
             missing = []
-
+            
             for model in mNames:
                 if model not in self.MODELS:
                     missing.append(model)
@@ -58,28 +59,30 @@ class Models(object):
 
         except Exception as er:
             print(er)
-            exit()
 
-    def build(self, mName: str, params: dict) -> None:
+    def build(self, mName: str, params: dict, experiment: str) -> None:
         """
         Building Model with params.
 
         :param mName: model name from self.MODELS.
         :param params: model parameters to build the model.
+        :param experiment: single or multioutput.
         :return:
         """
 
         try:
-            self.model = self.MODELS[mName](**params)
+            if experiment == "single":
+                self.model = self.MODELS[mName](**params)
+            else:
+                self.model = MultiOutputRegressor(self.MODELS[mName](**params), n_jobs=-1)
 
         except Exception as er:
             print(f"During building {mName}: \n{er}")
 
-    def train(self, model: Callable, dataset: tuple) -> None:
+    def train(self, dataset: tuple) -> None:
         """
         Training the model with dataset.
 
-        :param model: prebuilt model.
         :param dataset: dataset containing train samples.
         :return:
         """
