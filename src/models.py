@@ -95,19 +95,14 @@ class Models(object):
         except Exception as er:
             print(er)
 
-    def evaluate(self, evals: dict[str, Callable], dataset: tuple) -> dict:
+    def evaluate(self, dataset: tuple) -> dict:
         """
         Evaluating models with eavluation metrics.
 
         :param evals: evaluation metrics.
         :return:
         """
-
-        xTest, yTest = dataset
-
-        for _eval in evals:
-            pass
-
+        pass
 
     def save(self, _path: str, mName: str) -> None:
         """

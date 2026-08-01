@@ -34,8 +34,7 @@ YAML_CONF: dict[str, dict] = {
     "MODELS": {
         "LinearRegression": {
             "default-params": {
-                "fit_intercept": True,
-                "n_jobs": -1
+                "fit_intercept": True
             }
         },
         "Ridge": {
@@ -97,6 +96,7 @@ YAML_CONF: dict[str, dict] = {
                 "min_impurity_decrease": 0.0,
                 "bootstrap": True,
                 "oob_score": False,
+                "n_jobs": -1,
                 "verbose": 0,
                 "warm_start": False
             }
@@ -114,6 +114,7 @@ YAML_CONF: dict[str, dict] = {
                 "min_impurity_decrease": 0.0,
                 "bootstrap": False,
                 "oob_score": False,
+                "n_jobs": -1,
                 "verbose": 0,
                 "warm_start": False
             }
