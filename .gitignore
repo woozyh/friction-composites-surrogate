@@ -220,4 +220,7 @@ __marimo__/
 # unwanted directories
 manifest/
 manifest/*
-
+mlartifacts/
+mlartifacts/*
+notebooks/misc/
+notebooks/misc/*
