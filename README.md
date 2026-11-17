@@ -20,7 +20,7 @@ miniDL is a full machine learning pipeline built to predict mechanical and funct
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/minidl.git
+git clone https://github.com/woozyh/minidl.git
 cd minidl
 
 # Install dependencies
