@@ -1,8 +1,8 @@
-# miniDL — Midterm Project for Deep Learning Course
+# Interpretable Surrogate Models for Friction-Processed Composites
 
 ## Overview
 
-miniDL is a full machine learning pipeline built to predict mechanical and functional properties of friction-processed composites from small experimental datasets (only 36 to 72 samples). The whole project is focused on keeping things simple, avoiding overfitting, making models understandable, and tracking everything properly.
+A full machine learning pipeline built to predict mechanical and functional properties of friction-processed composites from small experimental datasets (only 36 to 72 samples). Focused on simplicity, overfitting resistance, interpretable models, and full experiment tracking with MLflow.
 
 ## Key Features
 
